@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story</title>
+    <style>
+        /* --- FONTS --- */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            overflow: hidden; 
+            animation: breathe 5s infinite ease-in-out;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes breathe {
+            0% { background-color: #fff0f5; }
+            50% { background-color: #ffc2d1; }
+            100% { background-color: #fff0f5; }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+        }
+
+        /* --- SECTION 1: PROPOSAL SCREEN --- */
+        #proposal-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+            transition: opacity 1s ease-out;
+        }
+
+        .heart-icon {
+            font-size: 5rem;
+            color: #ff4d6d;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        .question {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: #590d22;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            background-color: #d63384;
+        }
+
+        .no-wrapper { position: relative; }
+        
+        .no-btn {
+            background-color: white;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .no-btn:hover { background-color: #fff0f5; }
+
+        .popup-message {
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            background-color: #590d22;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .popup-message::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #590d22 transparent transparent transparent;
+        }
+
+        .no-wrapper:hover .popup-message {
+            opacity: 1;
+            visibility: visible;
+            bottom: 130%;
+        }
+
+        /* --- SECTION 2: TIMELINE SCREEN --- */
+        #timeline-screen {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+        }
+
+        .top-header {
+            position: absolute;
+            top: 5%;
+            width: 100%;
+            text-align: center;
+            font-size: 2rem;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            z-index: 5;
+        }
+
+        /* The Road/Line */
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            width: 90%;
+            height: 4px;
+            background: #ff8fa3;
+            border-radius: 2px;
+            transform: translateY(-50%);
+        }
+
+        /* Common Styles for the 2 Timeline Points */
+        .t-point {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 220px;
+            z-index: 2;
+        }
+
+        .p1 { left: 0%; }
+        .p2 { right: 0%; }
+
+        /* The Center Message Card */
+        .center-msg-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 4px 20px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 5;
+            opacity: 0;
+            animation: popUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 2.5s; /* Appears last */
+        }
+
+        .center-msg-container h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .center-msg-container p {
+            color: #590d22;
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* The Polaroid Images */
+        .polaroid {
+            background: white;
+            padding: 10px;
+            padding-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+            opacity: 0;
+            animation: dropIn 1s ease forwards;
+        }
+        
+        .p2 .polaroid { transform: rotate(5deg); animation-delay: 1s; }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-50px) rotate(-5deg); }
+            to { opacity: 1; transform: translateY(0) rotate(-5deg); }
+        }
+
+        /* The Date Badge */
+        .date-badge {
+            margin-top: 15px;
+            background-color: #ff4d6d;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .p1 .date-badge { animation-delay: 0.5s; }
+        .p2 .date-badge { animation-delay: 1.5s; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes popUp { 
+            from { opacity: 0; transform: translate(-50%, -30%); }
+            to { opacity: 1; transform: translate(-50%, -50%); } 
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            top: -10%;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 850px) {
+            #timeline-screen { overflow-y: auto; height: 100vh; padding: 20px 0;}
+            
+            .timeline-line {
+                height: 80%; /* Vertical line */
+                width: 4px;
+                top: 10%;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .t-point { 
+                position: relative; 
+                margin-bottom: 20px; 
+                top: auto; 
+                transform: none; 
+                left: auto; right: auto;
+            }
+
+            .center-msg-container {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                width: 90%;
+                margin: 30px auto;
+                border-width: 1px;
+            }
+            
+            /* Order: Pic1 -> Message -> Pic2 */
+            .timeline-line {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                background: none; /* Hide horizontal line */
+                padding-top: 60px;
+            }
+
+            /* Re-add vertical line visually */
+            .timeline-line::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 4px;
+                background: #ff8fa3;
+                z-index: 0;
+            }
+
+            .top-header { position: relative; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="proposal-screen">
+        <div class="heart-icon">❤</div>
+        <h1 class="question">Will you be mine?</h1>
+        
+        <div class="btn-group">
+            <button class="yes-btn" onclick="sayYes()">Yes</button>
+            <div class="no-wrapper">
+                <button class="no-btn">No</button>
+                <div class="popup-message">You are already mine so choose the yes option!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="timeline-screen">
+        
+        <div class="top-header">
+            <h1>Our Journey</h1>
+        </div>
+
+        <div class="timeline-line">
+            
+            <div class="t-point p1">
+                <div class="polaroid">
+                    <img src="propose.jpeg" alt="First Pic">
+                </div>
+                <div class="date-badge">10 Aug 2023</div>
+            </div>
+
+            <div class="center-msg-container">
+                <h3>Our Story...</h3>
+                <p>
+                    our story started with a random 
+                    expression of feeling with 100 of thoughts 
+                    of rejection on 10 aug 2023 but the expression 
+                    of feeling went good and now we are here and more to goo and
+                     wanna take the worth of 7 fere for 7 janam
+ <br><br>
+                    Love you forever Madam! ❤️👰🤵‍♂️💫"
+                </p>
+            </div>
+
+            <div class="t-point p2">
+                <div class="polaroid">
+                    <img src="infinity.jpeg" alt="Second Pic">
+                </div>
+                <div class="date-badge">Forever & Always</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function sayYes() {
+            const proposalScreen = document.getElementById('proposal-screen');
+            proposalScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                proposalScreen.style.display = 'none';
+                
+                const timelineScreen = document.getElementById('timeline-screen');
+                timelineScreen.style.display = 'block';
+                
+                // Allow scrolling on mobile
+                if(window.innerWidth <= 850) {
+                     document.body.style.overflowY = 'auto';
+                }
+
+                setTimeout(() => {
+                    timelineScreen.style.opacity = '1';
+                }, 50);
+
+                createHearts();
+            }, 1000);
+        }
+
+        function createHearts() {
+            const colors = ['#ff4d6d', '#d63384', '#ff8fa3', '#fff0f5'];
+            
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤';
+                    heart.classList.add('floating-heart');
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
